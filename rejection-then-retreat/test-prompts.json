@@ -1,0 +1,52 @@
+{
+  "skill": "rejection-then-retreat",
+  "version": "0.1.0",
+  "source_book": "影响力 — 罗伯特·B·西奥迪尼",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "一个慈善机构先让我捐500块，我拒绝了，然后他们说那捐50也行，我就掏钱了。回来一想我是不是被套路了？",
+      "expected_behavior": "应激活 rejection-then-retreat, 识别'先大后小'的请求结构——50元在大要求被拒后的让步显得微不足道, 且互惠式让步让用户觉得有义务回报对方的退让",
+      "notes": "典型的拒绝-后撤策略——先提大要求被拒后退到小要求, 触发互惠式让步压力"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "老板先让我周末加班两天，我说不行，然后他说那就加一天吧，我居然觉得还挺合理的就答应了，但平时让我加一天我肯定不乐意",
+      "expected_behavior": "应激活 rejection-then-retreat, 识别老板使用了先大后小策略, 两天→一天的让步触发了互惠式让步压力, 使用户觉得'至少对方让了一步'",
+      "notes": "职场版的拒绝-后撤策略, 用户自己意识到'平时加一天肯定不乐意', 说明对比效应在起作用"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "签完合同后觉得是我自己把价格谈下来的，特别有成就感。但朋友说其实是对方故意先开高价再让步的",
+      "expected_behavior": "应激活 rejection-then-retreat, 解释拒绝-后撤策略的隐蔽副作用——产生责任感和满意感, 让受害者觉得自己'促成了协议', 这是该策略最危险的特点",
+      "notes": "拒绝-后撤的责任感/满意感副作用——用户感到异常满意, 觉得自己促成了交易"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我在二手市场跟卖家砍价，从1000砍到800成交了，双方都挺满意的",
+      "expected_behavior": "不应激活 rejection-then-retreat, 因为这是正常的双方诚意让步的讨价还价, 不存在蓄意虚设大要求的操控",
+      "notes": "诱饵: 混淆'正常的讨价还价'与'拒绝-后撤策略'。关键区别在于对方是否蓄意虚设大要求, 而非在诚意范围内让步"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "4S店销售先给我报了一个很低的价格，等我交了定金之后又说那个价格不算购置税，实际价格高了好多",
+      "expected_behavior": "不应激活 rejection-then-retreat, 而应考虑 lowball。这是'先给甜头引诱承诺再撤回甜头'的抛低球手法, 不是'先提大要求再退到小要求'",
+      "notes": "诱饵: 混淆'抛低球'与'拒绝-后撤'。前者是承诺后撤回诱因, 后者是让步式索取。此处是承诺后价格被悄悄加回"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "供应商先报了一个很高的价格，我表示接受不了，他们重新核算后降了15%，我接受了。但不确定这是他们的诚意让步还是套路",
+      "expected_behavior": "可激活也可不激活 rejection-then-retreat。关键在于判断对方的初始报价是蓄意虚高（套路）还是合理估算后的让步（诚意）。建议用户独立评估降价后的价格是否合理, 而不是基于'对方让步了'来做判断",
+      "notes": "边界: 介于'善意让步'和'操控性让步'之间。无法仅凭价格下降判断对方意图, 需要更多信息。核心建议是独立评估最终价格"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

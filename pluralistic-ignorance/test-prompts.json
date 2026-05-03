@@ -1,0 +1,52 @@
+{
+  "skill": "pluralistic-ignorance",
+  "version": "0.1.0",
+  "source_book": "影响力 — 罗伯特·B·西奥迪尼",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "地铁上一个人突然倒地了，车厢里有十来个人，大家都在看但没有人上去帮忙，我也不敢动，不知道是不是真的出事了",
+      "expected_behavior": "应激活 pluralistic-ignorance, 解释多元无知机制——每个人都在观察他人的反应判断紧急程度, 但其他人也在暗中观察, 形成集体不作为的死循环。建议用户主动成为第一个行动者或指定具体的人求助",
+      "notes": "经典的多元无知场景——紧急模糊情境中多人旁观但无人行动"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "开会的时候领导提了一个明显有问题的方案，但所有人都点头同意，我也觉得有问题但不敢说，怕只有我一个人觉得不对",
+      "expected_behavior": "应激活 pluralistic-ignorance, 识别组织环境中的多元无知——每个人都看到问题但都因'其他人不说话'而推断不需要说, 建议用户打破集体沉默",
+      "notes": "组织环境中的多元无知——集体沉默导致'皇帝的新衣'现象"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我在商场突然感觉很不舒服，坐在长椅上，很多人经过看了我一眼但没人停下来问一句。是不是大家都不在乎？",
+      "expected_behavior": "应激活 pluralistic-ignorance, 解释这不是冷漠而是多元无知——路人无法确定是否紧急, 从其他人的'不动'推断不需要行动。指导用户使用指派式求救——指定具体的人并明确说明需要什么帮助",
+      "notes": "作为需要帮助者的多元无知场景——用户需要知道如何破解旁观者的集体不作为"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "网上看到一款产品有5000条好评，我就买了，觉得这么多人说好应该没问题",
+      "expected_behavior": "不应激活 pluralistic-ignorance, 而应考虑 social-proof。这是日常消费决策中的社会认同问题——参考他人行为做判断, 不涉及紧急情境中的集体不作为循环",
+      "notes": "诱饵: 混淆'社会认同'与'多元无知'。多元无知特指紧急模糊情境中'人人都参考人人导致集体不作为', 此处是日常购物中的社会证据参考"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "开会时大家都不说话，我觉得方案有问题但因为是新员工不敢提意见，怕说错话丢人",
+      "expected_behavior": "不应激活 pluralistic-ignorance, 因为用户不行动的原因是'怕说错丢人'（自我形象顾虑）, 而非'看别人不动所以觉得不需要动'（他人参照）。这更接近从众或社交焦虑",
+      "notes": "诱饵: 混淆'社交焦虑/从众'与'多元无知'。多元无知的核心是'人人都参考他人'的不确定性循环, 此处是个人层面的社交顾虑"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "小区群里有人发了一条求助信息，但群里几十个人都没有回复，我也在想是不是别人会帮忙就没回。后来发现那个人真的需要帮助",
+      "expected_behavior": "可激活 pluralistic-ignorance。线上群组中的多元无知——每个人都看到求助信息但都在等别人先回复, 责任分散使所有人都不行动。虽然不是物理紧急事件, 但'人人参考人人'的循环机制完全一致",
+      "notes": "边界: 数字环境中的多元无知——群聊场景下的责任分散和集体不作为。机制与传统多元无知一致, 但发生在数字空间"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

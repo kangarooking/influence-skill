@@ -1,0 +1,52 @@
+{
+  "skill": "shortcut-defense",
+  "version": "0.1.0",
+  "source_book": "影响力 — 罗伯特·B·西奥迪尼",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "一个商品页面上同时写着'限时折扣最后3小时'、'已售10万+'、'明星XX同款'、'专家推荐第一名'，信息太多了我不知道该信什么，就都信了然后下单了",
+      "expected_behavior": "应激活 shortcut-defense, 识别多个影响力线索叠加——'限时折扣'（稀缺）+ '已售10万+'（社会认同）+ '明星同款'（喜好/权威）+ '专家推荐'（权威）, 帮助用户逐一判断每条线索的真伪",
+      "notes": "多线索叠加的典型场景——四种影响力武器同时出现, 用户信息过载无法逐一分析"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "最近老是感觉被各种广告和信息包围，什么'限时''畅销''专家说'满天飞，决策疲劳了，不知道怎么判断真假",
+      "expected_behavior": "应激活 shortcut-defense, 提供系统性防御框架——识别所有活跃的捷径线索, 逐一判断真伪, 保留真实线索剔除伪造线索, 而非全盘接受或全盘拒绝",
+      "notes": "信息过载导致的决策疲劳——用户需要统一的判断框架而非逐一学习每种防御方法"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我感觉自己被操纵了，但说不清到底是怎么被操纵的。每次买东西总觉得有好多理由让我买，事后又后悔",
+      "expected_behavior": "应激活 shortcut-defense, 帮助用户系统性地拆解'好多理由'——每个理由对应哪种影响力原理, 哪些是真实的证据, 哪些是伪造的触发特征",
+      "notes": "用户意识到被操纵但无法定位具体原理——需要系统性框架来逐一分析"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我朋友先送了我一份礼物，后来让我帮她搬家，我觉得不好意思拒绝就答应了。我该怎么处理这种亏欠感？",
+      "expected_behavior": "不应激活 shortcut-defense, 而应使用 reciprocation。虽然涉及影响力原理, 但场景中只有一种明确的影响力武器（互惠）, 应使用对应的专项 skill 而非启动系统性防御框架",
+      "notes": "诱饵: 混淆'单一影响力武器'与'多线索叠加'。当只有一种明确的原理在起作用时, 应使用专项 skill 而非总纲框架"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "中午吃什么好呢？算了就吃楼下那家吧，不想费脑子选了",
+      "expected_behavior": "不应激活 shortcut-defense, 因为这是日常低风险决策, 不需要系统性分析每条影响力线索。框架适用于重要决策或涉及较大利益的情况",
+      "notes": "诱饵: 混淆'日常捷径决策'与'需要系统性防御的决策'。午饭选择是低风险决策, 没有必要启动完整的防御框架"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我在考虑要不要报一个课程，页面有'限时优惠'（稀缺）和'5000人已学习'（社会认同），但课程内容看起来确实不错。我该怎么判断？",
+      "expected_behavior": "可激活 shortcut-defense。两种影响力线索叠加出现（稀缺+社会认同）, 但课程内容本身可能确实有价值。应帮用户：1) 逐一判断线索真伪（限时是否真实？5000人数据是否可信？）2) 剥离影响力线索后独立评估课程内容本身的质量。如果线索均为真实且课程确实好, 捷径可以辅助决策",
+      "notes": "边界: 两三种线索叠加但内容本身可能确实好。需要区分'合理利用真实捷径'和'被伪造线索劫持'"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

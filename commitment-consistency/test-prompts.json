@@ -1,0 +1,52 @@
+{
+  "skill": "commitment-consistency",
+  "version": "0.1.0",
+  "source_book": "影响力 — 罗伯特·B·西奥迪尼",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我已经跟团队说了要做这个方案，虽然现在发现方向有问题，但已经答应了不好反悔，只能硬着头皮做下去",
+      "expected_behavior": "应激活 commitment-consistency, 识别用户因先前的公开承诺而感到一致性压力, 即使发现方向错误也无法退出, 帮助用户区分理性坚持与机械一致",
+      "notes": "典型的一致性陷阱——明知方向有误却因'说到做到'的压力无法退出"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "上周小区有人让我签了一份环保请愿书，今天又有志愿者来问我愿不愿意当社区环保宣传员，我竟然答应了，但我其实对这些事完全没兴趣",
+      "expected_behavior": "应激活 commitment-consistency, 识别'登门槛'效应——签署请愿书改变了用户的自我认知（'我是有公益精神的人'）, 使其遵从与新形象一致的要求",
+      "notes": "登门槛效应的经典场景——小承诺改变自我形象, 导致跨领域的大承诺"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我在一个亏损的项目上已经投了三个月时间，虽然明知道继续做下去也不会有结果，但已经开始了就不能半途而废",
+      "expected_behavior": "应激活 commitment-consistency, 分析一致性压力和沉没成本的联合作用, 帮助用户回答核心问题'如果时间能倒流, 知道现在的情况, 我还会做同样的选择吗？'",
+      "notes": "承诺一致性与沉没成本的叠加——过去投入的时间和公开的表态共同驱动不理性的坚持"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我答应周末陪孩子去动物园，即使那天我很累还是去了，因为承诺了就要做到",
+      "expected_behavior": "不应激活 commitment-consistency, 因为这是经过深思熟虑的、自愿做出的正常承诺, 保持一致是正确的行为, 不涉及被操控的自我形象改写",
+      "notes": "诱饵: 混淆'正常信守承诺'与'承诺一致性陷阱'。对孩子的承诺是深思熟虑的、基于爱的正常行为, 不需要'防御'"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "4S店先报了一个特别低的价格，等我决定买之后又说要加购置税，但我已经不想换了还是买了",
+      "expected_behavior": "不应激活 commitment-consistency, 而应考虑 lowball。虽然涉及承诺后无法退出, 但更精确的匹配是'甜头被撤回后承诺仍然站住'的抛低球机制",
+      "notes": "诱饵: 混淆'抛低球'与'承诺一致性'。抛低球是承诺一致性的特定应用手法, 此场景更精确地匹配 lowball——先给甜头引诱承诺再撤回"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我在朋友圈公开立了flag说要每天跑步，坚持了两周真的很痛苦，想放弃又怕朋友笑话。我该怎么办？",
+      "expected_behavior": "可激活 commitment-consistency。公开承诺（朋友圈立flag）产生了强烈的一致性压力, 但坚持锻炼本身可能是好事。关键在于帮用户区分：坚持跑步是出于健康需要（理性坚持）还是纯粹为了与公开承诺一致（机械一致）",
+      "notes": "边界: 公开承诺产生的一致性压力与可能有益的行为习惯之间的张力。承诺一致性原理在起作用, 但坚持锻炼的正面效果也是真实的"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

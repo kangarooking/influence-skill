@@ -1,0 +1,52 @@
+{
+  "skill": "click-whirr",
+  "version": "0.1.0",
+  "source_book": "影响力 — 罗伯特·B·西奥迪尼",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我不知道为什么就答应了那个推销员，他说了一个理由，我好像根本没想就同意了",
+      "expected_behavior": "应激活 click-whirr, 识别用户描述中'没想就同意'的自动顺从模式, 帮助用户分析触发了自动反应的单一线索是什么",
+      "notes": "用户困惑于自己的不理性快速决策, 描述了典型的 Click-Whirr 模式——对单一线索做出不成比例的快速反应"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "为什么那家店涨价之后反而卖得更好了？我朋友说是因为贵的东西让人觉得质量好，这是真的吗？",
+      "expected_behavior": "应激活 click-whirr, 解释价格作为'贵=好'的触发特征如何启动自动购买行为, 绕过理性评估",
+      "notes": "经典的绿宝石案例场景, 用户对'涨价反热销'的悖论感到困惑, 正是 Click-Whirr 的核心案例"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "今天在街上被拦住捐款，对方说了句'因为我们需要您的帮助'，我下意识就掏钱了，回来才觉得不对劲",
+      "expected_behavior": "应激活 click-whirr, 识别'因为'这个词作为触发特征启动了自动顺从反应, 帮助用户理解自己如何被单一词语操控",
+      "notes": "兰格复印机实验的现实版本——'因为'这个词本身作为触发特征引发了自动顺从"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我最近在学开车，现在踩离合换挡已经很自然了，根本不用想，这是不是你说的那种自动反应？",
+      "expected_behavior": "不应激活 click-whirr, 因为这是通过反复练习形成的肌肉记忆/技能自动化, 不是'单一触发特征→整套行为序列'的固定行为模式",
+      "notes": "诱饵: 混淆'习惯/技能'与'固定行为模式'。习惯需要反复练习, 没有明确的触发特征, 不是 Click-Whirr"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我花了三周时间对比了五款手机，最后选了性价比最高的一款，但买回来又觉得是不是选错了",
+      "expected_behavior": "不应激活 click-whirr, 因为用户经过了充分的信息收集和理性比较, 不是对单一线索的快速自动反应",
+      "notes": "诱饵: 混淆'购买后悔'与'自动顺从'。经过三周对比的决策是深思熟虑的, 不存在 Click-Whirr 的触发特征"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我在超市看到'买一送一'的标签，立刻就拿了，后来想想其实家里还有没用完的。这算是自动反应还是合理的判断？",
+      "expected_behavior": "可激活也可不激活 click-whirr。'买一送一'标签确实可能是触发自动反应的单一线索, 但也可能是基于价格信息的合理决策。关键在于用户是否跳过了对'是否真正需要'的评估",
+      "notes": "边界: 日常购物中的'买一送一'反应介于合理捷径和自动顺从之间, 取决于用户是否因标签跳过了对实际需求的评估"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

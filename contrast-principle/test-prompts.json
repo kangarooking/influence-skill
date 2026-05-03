@@ -1,0 +1,52 @@
+{
+  "skill": "contrast-principle",
+  "version": "0.1.0",
+  "source_book": "影响力 — 罗伯特·B·西奥迪尼",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "销售先带我看了三套特别破的房子，然后带我看目标房源，我立刻觉得这房子太好了，但回来冷静一想也没那么好",
+      "expected_behavior": "应激活 contrast-principle, 识别'垫底货'策略——先展示劣质选项制造对比效果, 使目标房源产生远超客观品质的吸引力",
+      "notes": "经典的房地产'垫底货'策略, 用户描述了'先看差的再看好的'的先后顺序导致的感知扭曲"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "去买车的时候先谈了车价20万，然后销售一个个加配件，每个几百块，我觉得都不贵就全加了，最后总价吓我一跳",
+      "expected_behavior": "应激活 contrast-principle, 解释小额配件在大额车价对比下显得微不足道的感知扭曲机制, 帮助用户认识到被对比原理操控",
+      "notes": "汽车经销商配件加价策略——大额支出使小额支出显得可以忽略"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "之前看的方案都是5000以上的，突然有个3000的方案我就觉得特别划算，但仔细看内容其实并不怎么样",
+      "expected_behavior": "应激活 contrast-principle, 帮助用户识别5000以上的价格成为锚点, 使3000显得划算但实际上脱离锚点后价值并不匹配",
+      "notes": "价格锚定导致感知扭曲——用户对3000方案的好感来自与前置高价方案的对比, 而非方案本身的质量"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我把三款手机放在一起仔细比较了配置和价格，最后选了中间那款，感觉性价比最高",
+      "expected_behavior": "不应激活 contrast-principle, 因为用户是同时并列比较多个选项, 不是'先后顺序'产生的感知扭曲",
+      "notes": "诱饵: 混淆'同时比较'与'对比原理'。对比原理的核心是先后顺序产生的无意识感知偏差, 不是理性的并列比较"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我朋友先向我借5000块，我说没有，然后他改口说借500，我就答应了。我觉得500不多嘛",
+      "expected_behavior": "不应激活 contrast-principle, 而应考虑 rejection-then-retreat。虽然涉及先后大小对比, 但核心机制是'对方让步→我也让步'的互惠式让步, 不是纯粹的感知扭曲",
+      "notes": "诱饵: 混淆'拒绝-后撤策略'与'对比原理'。虽然有对比效应参与, 但更核心的机制是互惠式让步, 应归入 rejection-then-retreat"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "在网上看到一个商品，原价标着1999划掉了，现价写着399，我立刻下单了。但后来想想这个原价是不是真的存在过",
+      "expected_behavior": "可激活 contrast-principle。电商'划线价'是典型的对比原理应用, 通过虚高原价使现价显得极低。但也可视为常见的营销手段而非深度心理操控。关键在于划线价是否为虚假锚点",
+      "notes": "边界: 电商划线价介于正常价格展示和刻意操控之间。如果原价是虚构的, 就是典型的对比原理操纵; 如果原价确实存在过, 则是合理的价格参考"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

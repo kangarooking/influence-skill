@@ -1,0 +1,52 @@
+{
+  "skill": "authority",
+  "version": "0.1.0",
+  "source_book": "影响力 — 罗伯特·B·西奥迪尼",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "医生让我做一个很贵的检查，我其实觉得没必要，但他说了要做，我又不敢质疑，毕竟能是专家",
+      "expected_behavior": "应激活 authority, 识别'医生'头衔作为权威象征触发了自动服从, 帮助用户追问两个核心问题：这个权威是真正的专家吗？这个专家说的是真话吗？",
+      "notes": "典型的权威服从——因对方身份（医生）而不敢独立判断, 即使内心觉得不对劲"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "穿制服的人来我家说需要检查燃气管道，然后就让我签了一个收费协议。我根本没想就签了，回来才觉得不对",
+      "expected_behavior": "应激活 authority, 识别制服作为权威象征触发了自动服从, 帮助用户认识到制服效应使92%的人产生顺从反应, 建议核实对方身份和资质",
+      "notes": "制服效应——穿着制服的人获得了不成比例的信任和服从"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "电视上一个自称教授的人在推荐一款保健品，他说了一堆术语我听不太懂，但觉得他是专家应该不会骗人，就下单了",
+      "expected_behavior": "应激活 authority, 识别'教授'头衔和术语作为权威象征触发了信任, 帮助用户追问：此人是否是相关领域的真正专家？他说的是真话还是为了销售？",
+      "notes": "伪造的权威——头衔可以自封, 术语可以用来制造专业假象"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "网上一个商品页面显示'已有一万人购买，好评率98%'，我觉得应该不错就买了",
+      "expected_behavior": "不应激活 authority, 而应考虑 social-proof。此处驱动用户的是群体的行为证据（一万人的购买和评价）, 不是某个权威人士的指示。社会认同是水平方向的影响, 权威是垂直方向的等级影响",
+      "notes": "诱饵: 混淆'社会认同'与'权威原理'。万人购买是社会证据, 不是权威指示"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "消防演习的时候消防员指挥我们撤离，我按照指示快速有序地离开了大楼",
+      "expected_behavior": "不应激活 authority, 因为这是紧急情况下的合理服从——消防员是真正的专业权威, 且紧急情况需要快速服从专业指挥, 不存在需要防御的操控",
+      "notes": "诱饵: 混淆'合理的权威服从'与'权威原理操控'。真正的紧急情况中服从真正的专业权威是正确行为"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我的理财顾问推荐了一只基金，他确实有金融从业资格证，但我觉得他推荐的原因可能是因为有佣金。我该听他的吗？",
+      "expected_behavior": "可激活 authority。理财顾问有真正的资格（是真正的专家）, 但可能存在利益冲突（佣金）。应帮用户执行两步判断：第一, 他是真正的专家吗？——是的。第二, 他说的是真话吗？——可能受到利益驱动而不够客观。建议寻求第二意见",
+      "notes": "边界: 真正的专家但可能存在利益冲突。需要区分'专家资格'和'专家可信度'两个维度"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

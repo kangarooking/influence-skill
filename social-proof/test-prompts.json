@@ -1,0 +1,52 @@
+{
+  "skill": "social-proof",
+  "version": "0.1.0",
+  "source_book": "影响力 — 罗伯特·B·西奥迪尼",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "看到一个商品页面写着'已售10万+'，我就觉得应该没问题也下单了，但收到货发现质量很差，那些销量数据是真的吗？",
+      "expected_behavior": "应激活 social-proof, 识别'已售10万+'作为社会证据触发了自动顺从, 帮助用户判断销量数据是否为伪造的社会证据",
+      "notes": "典型的伪造社会证据场景——销量数据可能是刷单产生的, 触发了无意识的社会认同反应"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "新入职一家公司，不知道该怎么做事，就看老员工怎么做我也跟着做，后来发现有些做法其实是不对的",
+      "expected_behavior": "应激活 social-proof, 识别在不确定情境下（新入职）用户过度依赖他人行为做决策, 未独立评估行为本身的合理性",
+      "notes": "新环境中的社会认同——不确定性放大了社会认同的效力, 用户盲目效法他人行为"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "电视综艺里明明不好笑的段子，加了罐头笑声之后我就跟着笑了，我觉得自己好像被骗了",
+      "expected_behavior": "应激活 social-proof, 解释罐头笑声作为伪造的社会证据如何无意识地触发顺从反应, 即使明知笑声是假的仍然有效",
+      "notes": "罐头笑声——伪造社会证据的经典案例, 反应是条件反射式的, 理性认知无法完全消除其效果"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我看到街上有人摔倒了，周围很多人在看但没有人上去帮忙，我也犹豫了，不知道该不该上去",
+      "expected_behavior": "不应激活 social-proof, 而应考虑 pluralistic-ignorance。这是紧急模糊情境中的'人人都参考人人导致集体不作为', 是多元无知的典型场景, 不是日常决策中的社会认同问题",
+      "notes": "诱饵: 混淆'多元无知'与'社会认同'。虽然多元无知是社会认同的子类型, 但紧急救助场景应归入 pluralistic-ignorance, 它有专门的应对策略（指派式求救）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我看了三篇数码博主的深度测评文章，对比了参数和实拍效果，最后选了综合评价最高的那款相机",
+      "expected_behavior": "不应激活 social-proof, 因为这是有意识地参考他人经验的理性比较, 用户获取了充分信息并进行了独立评估, 不是无意识的社会认同反应",
+      "notes": "诱饵: 混淆'理性的社会学习'与'无意识的社会认同'。用户有意识地收集多方信息并独立判断, 不是'参考他人行为来决定自己该怎么做'的捷径反应"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "出去旅游找餐厅，看到一家门口排了很长的队就进去了，结果等了一个小时才吃上，味道也就那样。但当时就觉得人多的一定好吃",
+      "expected_behavior": "可激活 social-proof。排队人数作为社会证据触发了'这么多人选择一定没问题'的自动反应。但也可能是合理的捷径——在陌生环境中缺少信息时参考他人选择有一定道理。关键问题在于排队是否为人为制造（雇人排队/刷号）",
+      "notes": "边界: 在陌生环境中参考他人行为是合理的捷径, 但如果排队是伪造的社会证据（如雇人排队）则是社会认同操纵。介于合理捷径和被操控之间"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}

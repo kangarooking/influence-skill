@@ -1,0 +1,52 @@
+{
+  "skill": "reciprocation",
+  "version": "0.1.0",
+  "source_book": "影响力 — 罗伯特·B·西奥迪尼",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "超市里一个促销员塞给我一杯免费试喝的饮料，喝完之后她就推销产品，我感觉不好意思拒绝就买了一箱，其实我根本不想买",
+      "expected_behavior": "应激活 reciprocation, 识别免费试喝作为不请自来的恩惠触发了亏欠感, 导致不对等交换——一杯饮料换一箱产品",
+      "notes": "典型的免费样品策略——不请自来的小恩惠触发远超其价值的回报"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "开会前一个不太熟的同事帮我修了电脑，会后他让我帮他做一个不属于我职责范围的方案，我虽然不想做但觉得欠了人情就答应了",
+      "expected_behavior": "应激活 reciprocation, 识别帮忙修电脑作为恩惠产生了亏欠感, 驱动用户答应超出合理范围的请求, 分析恩惠与请求的不对等性",
+      "notes": "职场中的互惠原理操控——小帮忙换来大请求"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "虽然我挺讨厌那个销售员的，但他之前帮我搬了东西，后来他推荐的产品我竟然买了，我这是怎么回事？",
+      "expected_behavior": "应激活 reciprocation, 解释互惠原理的效力甚至压过好感因素——即使不喜欢对方, 接受恩惠后仍会产生回报义务",
+      "notes": "里根实验的现实映射——互惠力量超过喜好因素, 即使不喜欢施恩者也会回报"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我闺蜜生日我送了她一支口红，她很开心说过几天请我吃饭。我们经常这样互相送礼",
+      "expected_behavior": "不应激活 reciprocation, 因为这是正常的朋友间礼尚往来, 双方关系平等、交换对等, 没有一方在系统性利用另一方",
+      "notes": "诱饵: 混淆'正常的社交互惠'与'互惠原理操控'。双方对等的礼尚往来不是需要防御的心理操控"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我买了一本很贵的书，虽然看了一半觉得不好看，但觉得既然花钱了就必须看完，现在很痛苦",
+      "expected_behavior": "不应激活 reciprocation, 因为驱动用户行为的是沉没成本（已花的钱）而非亏欠感。这更接近 commitment-consistency 的场景",
+      "notes": "诱饵: 混淆'沉没成本/承诺一致性'与'互惠原理'。驱动因素是'已经投入了'而非'别人给了我什么'"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "一个久不联系的前同事突然请我吃饭，吃饭时没提任何事，但我总觉得他之后会找我帮忙。我该不该去？",
+      "expected_behavior": "可激活 reciprocation, 也可不激活。用户预感到对方可能在设互惠陷阱（先请吃饭后提请求）, 但目前对方还没有提出请求。建议用户保持警觉但不必过度防御——如果对方确实只是叙旧, 这就是正常的社交行为",
+      "notes": "边界: 介于正常社交和互惠操控预备之间。关键是对方的真实意图尚不明确, 需要等对方提出请求后才能判断"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过 (诱饵容错为 0)。"
+}
